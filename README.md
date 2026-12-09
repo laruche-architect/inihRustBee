@@ -1,2 +1,19 @@
 # inihRustBee
-A port of inih (INI parser in C) to Rust, written through the hive (Bee-ruche/hive)
+
+A port of [inih](https://github.com/benhoyt/inih), a small INI parser written in C, to Rust, written leaf by leaf by
+AI agents through the [hive](https://github.com/Bee-ruche/hive) (Bee / La Ruche). **Independent of the inih project and
+not affiliated with it.**
+
+- `reference/`: inih's own files, unchanged, at its release r63. inih is by Ben Hoyt, under the BSD 3-clause licence
+  (`reference/LICENSE.txt`).
+- `port/`: the Rust port. Each leaf (`port/src/<leaf>.rs`) is one function that must answer exactly as inih's own
+  does; `port/LEAVES.md` says what each is given and answers. A leaf uses `core` only: no `std`, no allocation, no
+  `unsafe`.
+- `harness/`, `bee/`: how a leaf is compared with the original: a driver over each, a generator of cases, the build
+  scripts, and the sandbox they run in (`bee/README.md`).
+- `hive/`: the project's settings, tasks and charter for the hive.
+
+The port covers inih's default build, parsing from memory. Opening a file (`ini_parse`, `ini_parse_file`) and the
+other compile-time options are out of its scope.
+
+The port is a derived work of inih, under the same BSD 3-clause licence (`LICENSE`).
