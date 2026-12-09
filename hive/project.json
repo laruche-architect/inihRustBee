@@ -4,7 +4,6 @@
  "repo": "laruche-architect/inihRustBee",
  "branch": "hive",
  "published": "main",
- "paused": true,
  "tasks": "hive/tasks.jsonl",
  "protected": [
   "bee/**",
