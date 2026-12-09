@@ -18,6 +18,9 @@
   "LICENSE",
   ".gitignore"
  ],
+ "cutter": {
+  "open": 6
+ },
  "backoff_hours": 0,
  "members": {
   "only": [350913671],
