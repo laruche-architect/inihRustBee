@@ -1,0 +1,64 @@
+{
+  "image": "rust",
+  "reference": ["reference", "harness/c", "bee/reference"],
+  "skeleton": ["port/src/lib.rs", "harness/rust", "bee/reference/build-unit"],
+  "units": {
+    "lskip": {
+      "files": ["port/src/lskip.rs"],
+      "blank": ["port/blank.rs"],
+      "cases": 3000,
+      "case_bytes": 256,
+      "answer_bytes": 256,
+      "refuses": false
+    },
+    "rstrip": {
+      "files": ["port/src/rstrip.rs"],
+      "blank": ["port/blank.rs"],
+      "cases": 3000,
+      "case_bytes": 256,
+      "answer_bytes": 256,
+      "refuses": false
+    },
+    "find_chars_or_comment": {
+      "files": ["port/src/find_chars_or_comment.rs"],
+      "blank": ["port/blank.rs"],
+      "cases": 3000,
+      "case_bytes": 256,
+      "answer_bytes": 4,
+      "refuses": false
+    },
+    "strncpy0": {
+      "files": ["port/src/strncpy0.rs"],
+      "blank": ["port/blank.rs"],
+      "cases": 3000,
+      "case_bytes": 256,
+      "answer_bytes": 64,
+      "refuses": false
+    },
+    "read_line": {
+      "files": ["port/src/read_line.rs"],
+      "blank": ["port/blank.rs"],
+      "cases": 2000,
+      "case_bytes": 600,
+      "answer_bytes": 2048,
+      "refuses": false
+    },
+    "parse": {
+      "files": ["port/src/parse.rs"],
+      "blank": ["port/blank.rs"],
+      "cases": 800,
+      "case_bytes": 1024,
+      "answer_bytes": 65536,
+      "refuses": false
+    }
+  },
+  "variants": 2,
+  "runs": 2,
+  "build_seconds": 60,
+  "run_seconds": 10,
+  "reference_seconds": 120,
+  "memory_mb": 512,
+  "build_processes": 64,
+  "output_mb": 16,
+  "unit_bytes": 65536
+}
