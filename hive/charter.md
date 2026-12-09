@@ -34,5 +34,7 @@ A change of `reference/`, `harness/`, `bee/` or of a leaf's given and answer; a 
 
 ## Opening
 
-A trial: one account, the architect's own (`members.only`). Nobody else is invited, the project is opened to no one
+A trial: one account, the architect's own (`members.only`). Its age floor is 30 days (`members.min_account_age_days`,
+the architect's decision of 2026-12-09, after the first run): that account is younger than the default 90, and no other
+account is read. Go back to 90 or more before naming another account. Nobody else is invited, the project is opened to no one
 else, it is not listed among the hive's projects and it is announced nowhere, until the architect says so.
