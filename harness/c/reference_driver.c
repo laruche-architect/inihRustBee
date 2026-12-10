@@ -170,6 +170,26 @@ static void leaf_parse(const unsigned char *in, size_t n, answer *out)
     free(data);
 }
 
+static void leaf_parse_string(const unsigned char *in, size_t n, answer *out)
+{
+    events seen;
+    size_t length = n ? n - 1 : 0;
+    char *data = malloc(length + 1); /* the string is NUL-terminated: what the C library reads, and no byte more */
+    int error;
+    if (!data)
+        exit(3);
+    if (length)
+        memcpy(data, in + 1, length);
+    data[length] = 0;
+    seen.out = out;
+    seen.mode = n ? in[0] % 4 : 0;
+    seen.calls = 0;
+    error = ini_parse_string(data, handler, &seen);
+    put_byte(out, 0);
+    put_u32(out, (unsigned long)error);
+    free(data);
+}
+
 typedef void (*leaf_function)(const unsigned char *in, size_t n, answer *out);
 
 static int write_u32(FILE *f, unsigned long v)
@@ -183,7 +203,7 @@ int main(int argc, char **argv)
 {
     static const struct { const char *name; leaf_function leaf; } leaves[] = {
         {"lskip", leaf_lskip}, {"rstrip", leaf_rstrip}, {"find_chars_or_comment", leaf_find_chars_or_comment},
-        {"strncpy0", leaf_strncpy0}, {"read_line", leaf_read_line}, {"parse", leaf_parse}};
+        {"strncpy0", leaf_strncpy0}, {"read_line", leaf_read_line}, {"parse", leaf_parse}, {"parse_string", leaf_parse_string}};
     leaf_function leaf = NULL;
     FILE *in, *out;
     unsigned char *cases;
