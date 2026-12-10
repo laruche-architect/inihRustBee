@@ -8,7 +8,7 @@
 # cases in two orders of its own; it bounds each build and each run in time and memory (bee/reference/project.json);
 # it builds with rustc 1.75, edition 2021 (use nothing newer: this check says which rustc it used).
 set -eu
-leaves="lskip, rstrip, find_chars_or_comment, strncpy0, read_line, parse"
+leaves="lskip, rstrip, find_chars_or_comment, strncpy0, read_line, parse, parse_string"
 leaf="${1:?usage: sh bee/check.sh <leaf>   (one of the leaves of port/LEAVES.md)}"
 [ -f "port/src/$leaf.rs" ] || { echo "check: no leaf port/src/$leaf.rs (the leaves: $leaves)" >&2; exit 2; }
 for tool in cc rustc ld.lld; do

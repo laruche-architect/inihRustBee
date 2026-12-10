@@ -245,7 +245,7 @@ int main(int argc, char **argv)
         int select;  /* the first byte of a fixed case, or -1 */
     } leaves[] = {
         {"lskip", drawn_lskip, 256, -1}, {"rstrip", drawn_rstrip, 256, -1}, {"find_chars_or_comment", drawn_find, 256, 0},
-        {"strncpy0", drawn_strncpy0, 256, 0}, {"read_line", drawn_read_line, 600, 8}, {"parse", drawn_parse, LONGEST, 0}};
+        {"strncpy0", drawn_strncpy0, 256, 0}, {"read_line", drawn_read_line, 600, 8}, {"parse", drawn_parse, LONGEST, 0}, {"parse_string", drawn_parse, LONGEST, 0}};
     char hex[65] = {0};
     unsigned long count, made = 0;
     size_t which = sizeof leaves / sizeof *leaves, i, k, n;
@@ -278,7 +278,7 @@ int main(int argc, char **argv)
         size_t most = leaves[which].most;
         int select = leaves[which].select;
         int is_find = !strcmp(argv[1], "find_chars_or_comment"), is_copy = !strcmp(argv[1], "strncpy0"),
-            is_read = !strcmp(argv[1], "read_line"), is_parse = !strcmp(argv[1], "parse");
+            is_read = !strcmp(argv[1], "read_line"), is_parse = !strcmp(argv[1], "parse") || !strcmp(argv[1], "parse_string");
         emit((const unsigned char *)"", 0), made++;
         for (i = 0; i < sizeof edges / sizeof *edges; i++) {
             if (is_find)
