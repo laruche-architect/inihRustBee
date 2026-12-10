@@ -50,6 +50,14 @@
       "case_bytes": 1024,
       "answer_bytes": 65536,
       "refuses": false
+    },
+    "parse_string": {
+      "files": ["port/src/parse_string.rs"],
+      "blank": ["port/blank.rs"],
+      "cases": 800,
+      "case_bytes": 1024,
+      "answer_bytes": 65536,
+      "refuses": false
     }
   },
   "variants": 2,

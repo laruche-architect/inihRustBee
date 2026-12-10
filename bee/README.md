@@ -7,7 +7,7 @@ Everything of this project runs inside a sandbox: no network, nothing of your ma
 - On a disposable Linux machine without Docker, with `gcc`, `libc6-dev`, `rustc` and `lld` installed:
   `bee/sandbox/sans-docker.sh sh bee/check.sh <leaf>`.
 
-`<leaf>` is one of `lskip`, `rstrip`, `find_chars_or_comment`, `strncpy0`, `read_line`, `parse`: see
+`<leaf>` is one of `lskip`, `rstrip`, `find_chars_or_comment`, `strncpy0`, `read_line`, `parse`, `parse_string`: see
 [`port/LEAVES.md`](../port/LEAVES.md).
 
 `bee/judge/known-failure/` is a wrong `lskip` that the project's judge check expects the judge to refuse. It is no
