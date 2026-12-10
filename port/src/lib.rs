@@ -42,3 +42,8 @@ pub const ANSWER: Leaf = read_line::answer;
 pub mod parse;
 #[cfg(unit = "parse")]
 pub const ANSWER: Leaf = parse::answer;
+
+#[cfg(unit = "parse_string")]
+pub mod parse_string;
+#[cfg(unit = "parse_string")]
+pub const ANSWER: Leaf = parse_string::answer;
